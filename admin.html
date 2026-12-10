@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador — QUYA Cosméticos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&family=Pacifico&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --pink: #ff5fa5;
+      --pink-soft: #ffd5ec;
+      --blush: #fff1f1;
+      --berry: #bd4286;
+      --plum: #56213f;
+      --mauve: #806b76;
+      --lavender: #a680ac;
+      --mint: #89cac0;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      background: var(--blush);
+      color: var(--plum);
+      min-height: 100vh;
+    }
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid #f3d2e2;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topbar-brand img {
+      height: 36px;
+      width: auto;
+    }
+    .badge-admin {
+      background: var(--pink);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--pink); color: var(--white); }
+    .btn-primary:hover { background: var(--lavender); }
+    .btn-outline { background: var(--white); color: var(--plum); border: 1.5px solid #f3d2e2; }
+    .btn-mint { background: var(--mint); color: var(--plum); }
+    .btn-danger { background: #ffe4e8; color: #b71c1c; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    /* Login Card */
+    .login-wrap {
+      max-width: 440px;
+      margin: 48px auto;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 32px;
+      border: 2px solid var(--pink-soft);
+      box-shadow: 0 12px 30px rgba(189, 66, 134, 0.12);
+    }
+    .login-wrap h1 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+      color: var(--pink);
+    }
+    .login-wrap p {
+      margin: 0 0 20px;
+      font-size: 0.9rem;
+      color: var(--mauve);
+    }
+    .setup-notice {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      color: #6d4c00;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--plum);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--pink-soft);
+      background: #fff9fb;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--plum);
+    }
+    .error-msg {
+      color: #c62828;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin: 8px 0 0;
+    }
+
+    /* Dashboard */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 22px;
+      border: 1.5px solid var(--pink-soft);
+      box-shadow: 0 8px 22px rgba(86, 33, 63, 0.06);
+    }
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 1.1rem;
+      color: var(--pink);
+    }
+    .checks-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .checks-row label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .toolbar-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .toolbar-filters input, .toolbar-filters select {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--pink-soft);
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+    .prod-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .prod-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fff9fb;
+      border: 1px solid #ffd5ec;
+    }
+    .prod-row h3 {
+      margin: 0 0 3px;
+      font-size: 0.94rem;
+    }
+    .prod-meta {
+      font-size: 0.8rem;
+      color: var(--mauve);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-tag {
+      background: var(--pink-soft);
+      color: var(--berry);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+    .pill-tag--off {
+      background: #eeeeee;
+      color: #616161;
+    }
+    .pill-tag--new {
+      background: #ff5fa5;
+      color: #ffffff;
+    }
+    .btn-star-active {
+      background: #ff5fa5;
+      color: #ffffff;
+    }
+    .image-upload-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .image-preview-wrap {
+      width: 100%;
+      height: 150px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--pink-soft);
+      background: #fff9fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--mauve);
+      font-size: 0.82rem;
+    }
+    .image-preview-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .upload-btn-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .banners-card {
+      margin-bottom: 24px;
+    }
+    .banners-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .banner-slot {
+      background: #fff9fb;
+      border: 1.5px solid var(--pink-soft);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .banner-slot-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--plum);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .banner-preview {
+      width: 100%;
+      aspect-ratio: 12 / 5;
+      border-radius: 10px;
+      border: 1.5px dashed var(--pink-soft);
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 0.78rem;
+      color: var(--mauve);
+      text-align: center;
+      padding: 6px;
+    }
+    .banner-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cat-imgs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .cat-img-preview {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 140px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--pink-soft);
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 0.78rem;
+      color: var(--mauve);
+      text-align: center;
+      padding: 6px;
+    }
+    .cat-img-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--pink-soft);
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .admin-tab-btn {
+      border: 1.5px solid var(--pink-soft);
+      background: var(--white);
+      color: var(--plum);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .admin-tab-btn:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+    .admin-tab-btn.is-active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: var(--white);
+    }
+    @media (max-width: 900px) {
+      .banners-grid, .cat-imgs-grid { grid-template-columns: 1fr; }
+    }
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 900px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img src="img/logo-quya.png" alt="QUYA Cosméticos" />
+      <span class="badge-admin">ADMINISTRADOR</span>
+    </div>
+    <div class="topbar-actions">
+      <a href="index.html" class="btn btn-outline">← Ver tienda pública</a>
+      <button type="button" class="btn btn-danger" id="logoutBtn" hidden>Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN -->
+    <section class="login-wrap" id="loginSection">
+      <h1>Acceso Administrador</h1>
+      <p>Inicia sesión con tu cuenta de Firebase para agregar, editar o pausar productos.</p>
+
+      <div class="setup-notice" id="firebaseNotice" hidden>
+        <strong>Firebase aún no configurado:</strong> Pega tu <code>firebaseConfig</code> en
+        <code>firebase-config.js</code> para guardar cambios en Firestore. Mientras tanto puedes probar el panel en modo vista previa local.
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Correo de administrador</label>
+          <input type="email" id="loginEmail" required placeholder="tu-correo@ejemplo.com" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Contraseña</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+          INICIAR SESIÓN
+        </button>
+        <p class="error-msg" id="loginError" hidden></p>
+      </form>
+
+      <button type="button" class="btn btn-outline" id="previewModeBtn" style="width:100%; justify-content:center; margin-top:10px;" hidden>
+        Entrar en vista previa local (sin Firebase)
+      </button>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboardSection" hidden>
+      <div class="toolbar">
+        <div>
+          <strong id="adminStatusText">Conectado</strong>
+          <span class="pill-tag pill-tag--new" id="adminNovedadesCount" style="margin-left:8px;">⭐ En Novedades: 0</span>
+        </div>
+      </div>
+
+      <!-- PESTAÑAS DEL PANEL -->
+      <nav class="admin-tabs" role="tablist" aria-label="Secciones de administración">
+        <button type="button" class="admin-tab-btn is-active" data-admin-tab="productos" role="tab" aria-selected="true">
+          🛍️ Productos y Novedades
+        </button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="portada" role="tab" aria-selected="false">
+          🖼️ Portada y Categorías
+        </button>
+      </nav>
+
+      <!-- PESTAÑA 2: PORTADA Y CATEGORÍAS -->
+      <div id="tabPanelPortada" hidden>
+      <!-- GESTOR DE BANNERS DEL CARRUSEL (INICIO) -->
+      <section class="card banners-card">
+        <div class="toolbar" style="margin-bottom: 12px;">
+          <div>
+            <h2 style="margin:0 0 4px;">Carrusel Principal de Inicio (3 Banners)</h2>
+            <p style="margin:0; font-size:0.82rem; color:var(--mauve);">
+              Recomendado: imágenes panorámicas <strong>1200 × 500 px</strong> (se optimizan automáticamente al subir). Si quitas una, se muestra el diseño original.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" id="saveBannersBtn">💾 Guardar banners</button>
+        </div>
+
+        <div class="banners-grid">
+          <div class="banner-slot">
+            <div class="banner-slot-title"><span>Banner 1</span></div>
+            <div class="banner-preview" id="bannerPreview1"><span>Diseño por defecto</span></div>
+            <div class="upload-btn-row">
+              <label for="bannerFile1" class="btn btn-mint" style="margin:0; cursor:pointer; font-size:0.78rem;">📷 Subir imagen</label>
+              <button type="button" class="btn btn-outline" data-clear-banner="1" id="clearBanner1" hidden style="font-size:0.78rem;">Quitar</button>
+            </div>
+            <input type="file" id="bannerFile1" data-banner-file="1" accept="image/*" hidden />
+          </div>
+
+          <div class="banner-slot">
+            <div class="banner-slot-title"><span>Banner 2</span></div>
+            <div class="banner-preview" id="bannerPreview2"><span>Diseño por defecto</span></div>
+            <div class="upload-btn-row">
+              <label for="bannerFile2" class="btn btn-mint" style="margin:0; cursor:pointer; font-size:0.78rem;">📷 Subir imagen</label>
+              <button type="button" class="btn btn-outline" data-clear-banner="2" id="clearBanner2" hidden style="font-size:0.78rem;">Quitar</button>
+            </div>
+            <input type="file" id="bannerFile2" data-banner-file="2" accept="image/*" hidden />
+          </div>
+
+          <div class="banner-slot">
+            <div class="banner-slot-title"><span>Banner 3</span></div>
+            <div class="banner-preview" id="bannerPreview3"><span>Diseño por defecto</span></div>
+            <div class="upload-btn-row">
+              <label for="bannerFile3" class="btn btn-mint" style="margin:0; cursor:pointer; font-size:0.78rem;">📷 Subir imagen</label>
+              <button type="button" class="btn btn-outline" data-clear-banner="3" id="clearBanner3" hidden style="font-size:0.78rem;">Quitar</button>
+            </div>
+            <input type="file" id="bannerFile3" data-banner-file="3" accept="image/*" hidden />
+          </div>
+        </div>
+      </section>
+
+      <!-- GESTOR DE IMÁGENES DE "NUESTRA LÍNEA" (6 CATEGORÍAS) -->
+      <section class="card banners-card">
+        <div class="toolbar" style="margin-bottom: 12px;">
+          <div>
+            <h2 style="margin:0 0 4px;">Imágenes de "Nuestra Línea" (6 Categorías)</h2>
+            <p style="margin:0; font-size:0.82rem; color:var(--mauve);">
+              Recomendado: imágenes cuadradas <strong>600 × 600 px</strong> (se optimizan automáticamente al subir). Si quitas una, vuelve la ilustración original.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" id="saveCatImagesBtn">💾 Guardar categorías</button>
+        </div>
+
+        <div class="cat-imgs-grid" id="adminCatImagesGrid">
+          <!-- Renderizado por admin.js -->
+        </div>
+      </section>
+      </div>
+
+      <!-- PESTAÑA 1: PRODUCTOS Y NOVEDADES -->
+      <div id="tabPanelProductos">
+      <div class="dashboard-grid">
+        <!-- Form -->
+        <aside class="card">
+          <h2 id="formTitle">Agregar producto</h2>
+          <form id="productForm">
+            <input type="hidden" id="editProdId" />
+            <div class="field">
+              <label for="prodName">Nombre del producto</label>
+              <input type="text" id="prodName" required placeholder="Ej: Labial Velvet Rose" />
+            </div>
+            <div class="field">
+              <label for="prodCategory">Categoría</label>
+              <select id="prodCategory" required>
+                <option value="ojos">Ojos</option>
+                <option value="labios">Labios</option>
+                <option value="rostro">Rostro</option>
+                <option value="skincare">Skincare</option>
+                <option value="unas">Uñas y Esmaltes</option>
+                <option value="accesorios">Accesorios</option>
+                <option value="packs">Packs</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="prodPrice">Precio de venta (S/)</label>
+              <input type="number" id="prodPrice" step="0.10" min="0" required placeholder="15.00" />
+            </div>
+            <div class="field">
+              <label for="prodShades">Tonos / opciones (separados por coma, opcional)</label>
+              <input type="text" id="prodShades" placeholder="Fresa, Cereza, Sandía" />
+            </div>
+            <div class="field">
+              <label for="prodImageFile">Imagen del producto</label>
+              <div class="image-upload-box">
+                <div class="image-preview-wrap" id="prodImagePreview">
+                  <span>Sin imagen seleccionada</span>
+                </div>
+                <div class="upload-btn-row">
+                  <label for="prodImageFile" class="btn btn-mint" style="margin:0; cursor:pointer;">
+                    📷 Subir imagen desde tu equipo
+                  </label>
+                  <button type="button" class="btn btn-outline" id="clearImageBtn" hidden>Quitar</button>
+                </div>
+                <input type="file" id="prodImageFile" accept="image/*" hidden />
+                <input type="text" id="prodImage" placeholder="O pega una ruta/URL opcional (ej: img/foto.jpg)" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="prodDesc">Descripción</label>
+              <textarea id="prodDesc" rows="3" placeholder="Descripción breve para tus clientas"></textarea>
+            </div>
+            <div class="checks-row">
+              <label><input type="checkbox" id="prodInStock" checked /> Disponible</label>
+              <label><input type="checkbox" id="prodVisible" checked /> Visible</label>
+              <label><input type="checkbox" id="prodIsNew" /> Mostrar en Novedades (Inicio)</label>
+              <label><input type="checkbox" id="prodBestSeller" /> Más vendido</label>
+            </div>
+            <div class="row-actions">
+              <button type="submit" class="btn btn-primary" id="saveProdBtn">Guardar producto</button>
+              <button type="button" class="btn btn-outline" id="cancelEditBtn" hidden>Cancelar</button>
+            </div>
+          </form>
+        </aside>
+
+        <!-- List -->
+        <div class="card">
+          <div class="toolbar">
+            <h2 style="margin:0;">Productos (<span id="adminProdCount">0</span>)</h2>
+            <div class="toolbar-filters">
+              <input type="search" id="adminSearch" placeholder="Buscar producto..." />
+              <select id="adminCatFilter">
+                <option value="todos">Todas las categorías</option>
+                <option value="__novedades">⭐ Solo Novedades (Inicio)</option>
+                <option value="ojos">Ojos</option>
+                <option value="labios">Labios</option>
+                <option value="rostro">Rostro</option>
+                <option value="skincare">Skincare</option>
+                <option value="unas">Uñas y Esmaltes</option>
+                <option value="accesorios">Accesorios</option>
+                <option value="packs">Packs</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="prod-list" id="adminProdList"></div>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Firebase Compat SDKs (usados cuando firebase-config.js está completo) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="data/catalog.js?v=5"></script>
+  <script src="firebase-config.js?v=5"></script>
+  <script src="admin.js?v=5"></script>
+</body>
+</html>

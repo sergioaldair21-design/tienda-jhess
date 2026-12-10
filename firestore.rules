@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Catálogo público: cualquiera puede leer los productos sin loguearse
+    match /products/{productId} {
+      allow read: if true;
+      // Solo la cuenta de administrador autorizada puede crear, editar o eliminar
+      allow write: if request.auth != null && request.auth.token.email == "jhessynayelydl@gmail.com";
+    }
+
+    // Configuración pública (ej: banners del carrusel de inicio)
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email == "jhessynayelydl@gmail.com";
+    }
+  }
+}
