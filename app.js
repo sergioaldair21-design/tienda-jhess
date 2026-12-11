@@ -416,9 +416,9 @@
   // ================= PRODUCT CARD TEMPLATE =================
   function renderProductCard(product) {
     const badgeHtml = !product.inStock
-      ? `<span class="starburst-badge starburst-badge--soldout">AGOTADO</span>`
+      ? `<span class="starburst-badge starburst-badge--soldout">Agotado</span>`
       : product.isNew
-      ? `<span class="starburst-badge">¡NUEVO!</span>`
+      ? `<span class="starburst-badge">Nuevo</span>`
       : "";
 
     const categoryTag = `<span class="product-shades-preview">${escapeHtml(
@@ -464,20 +464,23 @@
     const lineaCats = CATEGORIES.filter((c) => c.illustration);
     grid.innerHTML = lineaCats
       .map((cat) => {
-        const customImg = CUSTOM_CATEGORY_IMAGES[cat.id];
+        const productImg = (PRODUCTS.find((p) => p.category === cat.id && p.image && p.visible !== false) || {}).image;
+        const customImg = CUSTOM_CATEGORY_IMAGES[cat.id] || productImg;
         if (customImg) {
           return `
           <article class="linea-card linea-card--photo" data-filter-cat="${cat.id}" role="button" tabindex="0">
             <div class="linea-photo-wrap">
               <img class="linea-custom-img" src="${escapeHtml(customImg)}" alt="${escapeHtml(cat.name)}" loading="lazy" />
             </div>
-            <span class="linea-cta">${escapeHtml(cat.name)}</span>
+            <span class="linea-title">${escapeHtml(cat.name)}</span>
+            <span class="linea-cta">Comprar</span>
           </article>`;
         }
         return `
         <article class="linea-card" data-filter-cat="${cat.id}" role="button" tabindex="0">
           ${renderCategoryIllustration(cat.illustration)}
-          <span class="linea-cta">${escapeHtml(cat.name)}</span>
+          <span class="linea-title">${escapeHtml(cat.name)}</span>
+          <span class="linea-cta">Comprar</span>
         </article>`;
       })
       .join("");
@@ -576,7 +579,7 @@
         ${renderProductVisual(current)}
       </div>
       <div class="bestseller-info">
-        <span class="bestseller-tag">FAVORITO DE NUESTRAS CLIENTAS</span>
+        <span class="bestseller-tag">Favorito de nuestras clientas</span>
         <h3>${escapeHtml(current.name)}</h3>
         <p>${escapeHtml(current.description)}</p>
         <div class="bestseller-price">${formatMoney(current.price)}</div>
@@ -935,6 +938,10 @@
       return (e) => {
         e.preventDefault();
         const q = document.getElementById(inputId).value.trim();
+        if (q.toLowerCase() === "/admin") {
+          window.location.href = "admin.html";
+          return;
+        }
         if (!IS_CATALOG_PAGE) {
           window.location.href = q ? `catalogo.html?q=${encodeURIComponent(q)}` : "catalogo.html";
           return;
@@ -1096,6 +1103,7 @@
         PRODUCTS = remoteProducts;
         renderNavigation();
         renderNovedades();
+        renderNuestraLinea();
         renderCatalog();
         renderBestSellers();
         renderCart();
@@ -1146,7 +1154,7 @@
           const slideEl = slides[idx];
           if (imgSrc && slideEl) {
             slideEl.classList.add("hero-slide--custom");
-            slideEl.style.backgroundImage = `linear-gradient(90deg, rgba(255, 241, 241, 0.88) 0%, rgba(255, 241, 241, 0.58) 52%, rgba(255, 241, 241, 0.12) 100%), url("${imgSrc.replace(/"/g, '\\"')}")`;
+            slideEl.style.backgroundImage = `linear-gradient(90deg, rgba(245, 245, 245, 0.92) 0%, rgba(245, 245, 245, 0.6) 45%, rgba(245, 245, 245, 0) 70%), url("${imgSrc.replace(/"/g, '\\"')}")`;
           }
         });
       }

@@ -10,6 +10,21 @@
   let auth = null;
   let previewMode = false;
   let products = [...(window.PRODUCTS || [])];
+  const VIEW_STORAGE_KEY = "quya_admin_view_v1";
+  let currentView = localStorage.getItem(VIEW_STORAGE_KEY) || "list";
+
+  function applyAdminView(view) {
+    currentView = ["details", "list", "grid-md", "grid-lg"].includes(view) ? view : "list";
+    localStorage.setItem(VIEW_STORAGE_KEY, currentView);
+    const listEl = document.getElementById("adminProdList");
+    if (listEl) {
+      listEl.classList.remove("view-details", "view-list", "view-grid-md", "view-grid-lg");
+      listEl.classList.add(`view-${currentView}`);
+    }
+    document.querySelectorAll("[data-admin-view]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.adminView === currentView);
+    });
+  }
 
   const loginSection = document.getElementById("loginSection");
   const dashboardSection = document.getElementById("dashboardSection");
@@ -177,33 +192,38 @@
     if (novBadge) novBadge.textContent = `⭐ En Novedades (Inicio): ${novCount}`;
 
     document.getElementById("adminProdCount").textContent = filtered.length;
-    document.getElementById("adminProdList").innerHTML = filtered
+    const listEl = document.getElementById("adminProdList");
+    listEl.innerHTML = filtered
       .map(
         (p) => `
       <div class="prod-row">
-        <div>
-          <h3>${escapeHtml(p.name)}</h3>
+        <div class="prod-thumb">
+          ${p.image ? `<img src="${escapeHtml(p.image)}" alt="" loading="lazy" />` : `<span>—</span>`}
+        </div>
+        <div class="prod-main">
+          <h3 title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</h3>
           <div class="prod-meta">
             <span class="pill-tag">${escapeHtml(p.category.toUpperCase())}</span>
             <strong>S/ ${Number(p.price).toFixed(2)}</strong>
-            ${p.isNew ? `<span class="pill-tag pill-tag--new">⭐ Novedad</span>` : ""}
-            <span class="pill-tag ${p.inStock ? "" : "pill-tag--off"}">${p.inStock ? "Disponible" : "Agotado"}</span>
+            ${p.isNew ? `<span class="pill-tag pill-tag--new">★ Novedad</span>` : ""}
+            <span class="pill-tag ${p.inStock ? "" : "pill-tag--off"}">${p.inStock ? "Activo" : "Agotado"}</span>
             ${p.visible === false ? `<span class="pill-tag pill-tag--off">Oculto</span>` : ""}
           </div>
         </div>
         <div class="row-actions">
-          <button type="button" class="btn ${p.isNew ? "btn-star-active" : "btn-outline"}" data-toggle-new="${escapeHtml(p.id)}" title="Rotar en sección Novedades del inicio">
-            ${p.isNew ? "★ En Novedades" : "☆ Poner en Novedades"}
+          <button type="button" class="btn btn-xs ${p.isNew ? "btn-star-active" : "btn-outline"}" data-toggle-new="${escapeHtml(p.id)}" title="${p.isNew ? "Quitar de Novedades" : "Mostrar en Novedades"}">
+            ${p.isNew ? "★" : "☆"}
           </button>
-          <button type="button" class="btn btn-outline" data-toggle-stock="${escapeHtml(p.id)}">
-            ${p.inStock ? "Marcar agotado" : "Reactivar"}
+          <button type="button" class="btn btn-xs btn-outline" data-toggle-stock="${escapeHtml(p.id)}" title="${p.inStock ? "Marcar agotado" : "Reactivar"}">
+            ${p.inStock ? "Pausar" : "Activar"}
           </button>
-          <button type="button" class="btn btn-primary" data-edit-id="${escapeHtml(p.id)}">Editar</button>
-          <button type="button" class="btn btn-danger" data-delete-id="${escapeHtml(p.id)}">Eliminar</button>
+          <button type="button" class="btn btn-xs btn-primary" data-edit-id="${escapeHtml(p.id)}">Editar</button>
+          <button type="button" class="btn btn-xs btn-danger" data-delete-id="${escapeHtml(p.id)}">✕</button>
         </div>
       </div>`
       )
       .join("");
+    applyAdminView(currentView);
   }
 
   // Save product
@@ -468,6 +488,16 @@
       alert("Imágenes de categorías actualizadas en modo vista previa local.");
     }
   });
+
+  const viewSwitcherEl = document.getElementById("adminViewSwitcher");
+  if (viewSwitcherEl) {
+    viewSwitcherEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-admin-view]");
+      if (!btn) return;
+      applyAdminView(btn.dataset.adminView);
+    });
+    applyAdminView(currentView);
+  }
 
   function escapeHtml(str) {
     return String(str)

@@ -11,14 +11,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&family=Pacifico&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="theme-elegante.css?v=3" />
 </head>
 <body>
   <!-- ================= HEADER ================= -->
   <header class="site-header" id="top">
+    <div class="announcement-bar">
+      <a href="catalogo.html">Arma tu lista y envíala directo a nuestro <u>WhatsApp</u> · Delivery a todo el Perú</a>
+    </div>
     <div class="header-top">
       <div class="header-top-inner">
         <!-- Mobile Menu Toggle + Search Icon -->
@@ -144,7 +148,7 @@
 
   <!-- ================= MAIN CONTENT ================= -->
   <main>
-    <!-- 1. HERO CAROUSEL -->
+    <!-- 1. HERO (full-bleed, editorial) -->
     <section class="hero-section" aria-label="Promociones destacadas">
       <div class="hero-slider" id="heroSlider">
         <div class="hero-slides" id="heroSlides">
@@ -152,53 +156,18 @@
           <article class="hero-slide hero-slide--1">
             <div class="hero-inner">
               <div class="hero-copy">
-                <span class="hero-eyebrow">CATÁLOGO ONLINE · SIN REGISTRO</span>
-                <h1 class="hero-script-title">¡Brilla con tu estilo!</h1>
+                <span class="hero-eyebrow">Catálogo online · Sin registro</span>
+                <h1 class="hero-script-title">Brilla con tu estilo</h1>
                 <p class="hero-desc">
-                  Explora nuestro catálogo de cosméticos y esenciales de skincare. Agrega tus favoritos al carrito y envía tu lista directo a nuestro WhatsApp.
+                  Cosméticos y esenciales de skincare elegidos para ti. Arma tu lista y envíala directo a nuestro WhatsApp.
                 </p>
                 <div class="hero-actions">
-                  <a href="catalogo.html" class="pill-btn pill-btn--primary pill-btn--lg">VER CATÁLOGO</a>
-                  <a href="#novedades" class="pill-btn pill-btn--outline-pink pill-btn--lg">VER NOVEDADES</a>
+                  <a href="catalogo.html" class="pill-btn pill-btn--primary pill-btn--lg pill-btn--arrow">Ver catálogo</a>
+                  <a href="#novedades" class="pill-btn pill-btn--outline-pink pill-btn--lg">Novedades</a>
                 </div>
               </div>
               <div class="hero-art" aria-hidden="true">
-                <div class="hero-semicircle">
-                  <span class="hero-badge-script" id="heroBadgeName">Jhess</span>
-                </div>
-                <svg class="hero-illustration" viewBox="0 0 420 340" fill="none">
-                  <circle cx="210" cy="170" r="142" fill="#ffd5ec" />
-                  <circle cx="95" cy="80" r="16" fill="#fff" opacity="0.85" />
-                  <circle cx="340" cy="105" r="22" fill="#fff" opacity="0.7" />
-                  <circle cx="325" cy="260" r="12" fill="#89cac0" />
-                  <!-- Eyeshadow Palette -->
-                  <g transform="translate(75, 115) rotate(-10)">
-                    <rect x="0" y="0" width="145" height="96" rx="14" fill="#ff5fa5" stroke="#fff" stroke-width="4" />
-                    <rect x="12" y="12" width="121" height="72" rx="8" fill="#fff1f1" />
-                    <circle cx="34" cy="34" r="13" fill="#ff80b7" />
-                    <circle cx="72" cy="34" r="13" fill="#7771d6" />
-                    <circle cx="110" cy="34" r="13" fill="#ffd54f" />
-                    <circle cx="34" cy="64" r="13" fill="#89cac0" />
-                    <circle cx="72" cy="64" r="13" fill="#d83289" />
-                    <circle cx="110" cy="64" r="13" fill="#f5b3d7" />
-                  </g>
-                  <!-- Lipstick -->
-                  <g transform="translate(245, 70) rotate(14)">
-                    <rect x="12" y="88" width="52" height="105" rx="8" fill="#fff" stroke="#ff5fa5" stroke-width="4" />
-                    <rect x="12" y="138" width="52" height="55" rx="6" fill="#bd4286" />
-                    <rect x="20" y="48" width="36" height="44" rx="4" fill="#ff80b7" />
-                    <path d="M22 48 L22 14 C22 4 54 0 54 22 L54 48 Z" fill="#d83289" />
-                  </g>
-                  <!-- Compact Mirror / Blush -->
-                  <g transform="translate(175, 195)">
-                    <circle cx="52" cy="52" r="48" fill="#fff" stroke="#ff5fa5" stroke-width="4" />
-                    <circle cx="52" cy="52" r="34" fill="#ff80b7" />
-                    <path d="M35 42 Q52 28 68 42" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.65" />
-                  </g>
-                  <!-- Sparkles -->
-                  <path d="M68 235 L73 248 L86 253 L73 258 L68 271 L63 258 L50 253 L63 248 Z" fill="#ff5fa5" />
-                  <path d="M352 175 L356 185 L366 189 L356 193 L352 203 L348 193 L338 189 L348 185 Z" fill="#7771d6" />
-                </svg>
+                <img class="hero-photo" src="img/sh-490.jpg" alt="" />
               </div>
             </div>
           </article>
@@ -207,36 +176,18 @@
           <article class="hero-slide hero-slide--2">
             <div class="hero-inner">
               <div class="hero-copy">
-                <span class="hero-eyebrow hero-eyebrow--mint">NUEVOS INGRESOS & SKINCARE</span>
-                <h2 class="hero-script-title">Rutina Glow Cada Día</h2>
+                <span class="hero-eyebrow">Nuevos ingresos &amp; skincare</span>
+                <h2 class="hero-script-title">Rutina glow, cada día</h2>
                 <p class="hero-desc">
-                  Sérums, brumas, rubores sedosos y labiales velvet elegidos para resaltar tu belleza natural al mejor precio.
+                  Exfoliantes, parches y sérums para resaltar tu belleza natural al mejor precio.
                 </p>
                 <div class="hero-actions">
-                  <button class="pill-btn pill-btn--primary pill-btn--lg" data-filter-cat="skincare">VER SKINCARE</button>
-                  <button class="pill-btn pill-btn--white pill-btn--lg" data-filter-cat="labios">VER LABIOS</button>
+                  <button class="pill-btn pill-btn--primary pill-btn--lg pill-btn--arrow" data-filter-cat="skincare">Ver skincare</button>
+                  <button class="pill-btn pill-btn--outline-pink pill-btn--lg" data-filter-cat="labios">Ver labios</button>
                 </div>
               </div>
               <div class="hero-art" aria-hidden="true">
-                <svg class="hero-illustration" viewBox="0 0 420 340" fill="none">
-                  <circle cx="210" cy="170" r="142" fill="#e7edeb" />
-                  <!-- Serum Bottle -->
-                  <g transform="translate(115, 70)">
-                    <rect x="34" y="18" width="22" height="36" rx="11" fill="#ff5fa5" />
-                    <rect x="24" y="48" width="42" height="22" rx="6" fill="#fff" stroke="#89cac0" stroke-width="4" />
-                    <rect x="12" y="70" width="66" height="122" rx="18" fill="#89cac0" stroke="#fff" stroke-width="4" />
-                    <rect x="22" y="102" width="46" height="58" rx="8" fill="#fff" />
-                    <circle cx="45" cy="131" r="12" fill="#ff80b7" />
-                  </g>
-                  <!-- Cream Jar -->
-                  <g transform="translate(215, 165)">
-                    <rect x="8" y="34" width="102" height="68" rx="16" fill="#7771d6" stroke="#fff" stroke-width="4" />
-                    <rect x="2" y="14" width="114" height="26" rx="12" fill="#ff5fa5" stroke="#fff" stroke-width="4" />
-                    <rect x="28" y="54" width="62" height="26" rx="8" fill="#fff" />
-                  </g>
-                  <path d="M90 130 L95 142 L107 147 L95 152 L90 164 L85 152 L73 147 L85 142 Z" fill="#ff5fa5" />
-                  <path d="M320 90 L325 102 L337 107 L325 112 L320 124 L315 112 L303 107 L315 102 Z" fill="#7771d6" />
-                </svg>
+                <img class="hero-photo" src="img/eye-mask.jpg" alt="" />
               </div>
             </div>
           </article>
@@ -245,35 +196,24 @@
           <article class="hero-slide hero-slide--3">
             <div class="hero-inner">
               <div class="hero-copy">
-                <span class="hero-eyebrow hero-eyebrow--purple">PACKS CON AHORRO</span>
-                <h2 class="hero-script-title">Combos Para Regalar</h2>
+                <span class="hero-eyebrow">Packs con ahorro</span>
+                <h2 class="hero-script-title">Regalos listos para sorprender</h2>
                 <p class="hero-desc">
-                  Arma tu combo favorito o elige nuestros packs listos. Sin contraseñas ni formularios largos: un clic y listo por WhatsApp.
+                  Elige nuestros packs o arma tu propio combo. Sin contraseñas ni formularios: un clic y listo por WhatsApp.
                 </p>
                 <div class="hero-actions">
-                  <button class="pill-btn pill-btn--primary pill-btn--lg" data-filter-cat="packs">EXPLORAR PACKS</button>
+                  <button class="pill-btn pill-btn--primary pill-btn--lg pill-btn--arrow" data-filter-cat="packs">Explorar packs</button>
                 </div>
               </div>
               <div class="hero-art" aria-hidden="true">
-                <svg class="hero-illustration" viewBox="0 0 420 340" fill="none">
-                  <circle cx="210" cy="170" r="142" fill="#f5b3d7" />
-                  <g transform="translate(105, 95)">
-                    <rect x="10" y="45" width="190" height="130" rx="18" fill="#fff" stroke="#ff5fa5" stroke-width="5" />
-                    <rect x="0" y="25" width="210" height="34" rx="12" fill="#ff5fa5" />
-                    <rect x="92" y="25" width="26" height="150" fill="#7771d6" />
-                    <path d="M105 25 C80 -8 52 12 78 25 Z" fill="#7771d6" />
-                    <path d="M105 25 C130 -8 158 12 132 25 Z" fill="#7771d6" />
-                    <circle cx="52" cy="112" r="18" fill="#ffd5ec" />
-                    <circle cx="158" cy="112" r="18" fill="#89cac0" />
-                  </g>
-                </svg>
+                <img class="hero-photo" src="img/calendario-amate.jpg" alt="" />
               </div>
             </div>
           </article>
         </div>
 
-        <button class="hero-arrow hero-arrow--prev" id="heroPrev" aria-label="Slide anterior">&#10094;</button>
-        <button class="hero-arrow hero-arrow--next" id="heroNext" aria-label="Siguiente slide">&#10095;</button>
+        <button class="hero-arrow hero-arrow--prev" id="heroPrev" aria-label="Slide anterior">&#8592;</button>
+        <button class="hero-arrow hero-arrow--next" id="heroNext" aria-label="Siguiente slide">&#8594;</button>
         <div class="hero-dots" id="heroDots" role="tablist" aria-label="Seleccionar banner"></div>
       </div>
     </section>
@@ -286,37 +226,61 @@
       </div>
     </div>
 
-    <!-- 3. NOVEDADES -->
+    <!-- 3. NOVEDADES (slider horizontal) -->
     <section class="novedades-section" id="novedades">
-      <div class="novedades-mint-accent" aria-hidden="true"></div>
       <div class="section-container">
-        <h2 class="script-heading script-heading--pink">Novedades</h2>
-        <div class="novedades-grid" id="novedadesGrid">
+        <div class="section-head">
+          <h2 class="script-heading">Novedades</h2>
+          <a href="catalogo.html" class="section-link" id="verTodoNovedadesBtn">Ver todo</a>
+        </div>
+        <div class="novedades-grid product-slider" id="novedadesGrid">
           <!-- Rendered by JS (new arrivals) -->
         </div>
-        <div class="section-cta-center">
-          <a href="catalogo.html" class="pill-btn pill-btn--primary pill-btn--lg" id="verTodoNovedadesBtn">VER TODO EL CATÁLOGO</a>
-        </div>
       </div>
     </section>
 
-    <!-- 4. NUESTRA LÍNEA (POLKA-DOT CATEGORY CARDS) -->
+    <!-- 4. BANNER EDITORIAL -->
+    <section class="editorial-banner" aria-label="Packs para regalar">
+      <div class="editorial-banner-media" style="background-image: url('img/calendario-amate.jpg');"></div>
+      <div class="editorial-banner-copy">
+        <h2>El detalle perfecto para regalar</h2>
+        <button type="button" class="pill-btn pill-btn--white pill-btn--lg pill-btn--arrow" data-filter-cat="packs">Ver packs</button>
+      </div>
+    </section>
+
+    <!-- 5. NUESTRA LÍNEA (categorías) -->
     <section class="nuestra-linea-section" id="categorias">
       <div class="section-container">
-        <h2 class="script-heading script-heading--white">Nuestra Línea</h2>
-        <p class="section-subtitle section-subtitle--white">EXPLORA TU BELLEZA CON NUESTROS PRODUCTOS</p>
-
+        <div class="section-head">
+          <h2 class="script-heading">Compra por categoría</h2>
+          <a href="catalogo.html" class="section-link">Ver todo</a>
+        </div>
         <div class="linea-grid" id="nuestraLineaGrid">
-          <!-- Rendered by JS (6 category cards) -->
+          <!-- Rendered by JS (category cards) -->
         </div>
       </div>
     </section>
 
-    <!-- 5. LO MÁS VENDIDO -->
+    <!-- 6. TARJETAS EDITORIALES (2 columnas) -->
+    <section class="split-cards-section">
+      <div class="section-container split-cards">
+        <article class="split-card" style="background-image: url('img/iex2-3.jpg');">
+          <h3>Skincare esencial</h3>
+          <button type="button" class="pill-btn pill-btn--white" data-filter-cat="skincare">Comprar</button>
+        </article>
+        <article class="split-card" style="background-image: url('img/mspa-110.jpg');">
+          <h3>Mirada de impacto</h3>
+          <button type="button" class="pill-btn pill-btn--white" data-filter-cat="ojos">Comprar</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. LO MÁS VENDIDO -->
     <section class="bestsellers-section" id="mas-vendido">
       <div class="section-container">
-        <h2 class="script-heading script-heading--pink">Lo más vendido</h2>
-
+        <div class="section-head">
+          <h2 class="script-heading">Lo más vendido</h2>
+        </div>
         <div class="bestseller-carousel" id="bestsellerCarousel">
           <div class="bestseller-slide" id="bestsellerSlide">
             <!-- Rendered by JS -->
@@ -326,88 +290,60 @@
       </div>
     </section>
 
-    <!-- 7. ENVÍOS Y ENTREGAS -->
+    <!-- 8. ENVÍOS Y ENTREGAS -->
     <section class="visitanos-section" id="visitanos">
       <div class="section-container visitanos-grid">
         <div class="visitanos-left">
-          <h2 class="script-heading script-heading--pink script-heading--left">Envíos y Entregas</h2>
-          <p class="visitanos-sub">COORDINAMOS TU ENTREGA DIRECTO POR WHATSAPP</p>
-
+          <h2 class="script-heading script-heading--left">Envíos y entregas</h2>
+          <p class="visitanos-sub">Coordinamos tu entrega directo por WhatsApp</p>
           <div class="location-tabs" id="locationTabs">
             <!-- Rendered by JS from STORE_CONFIG.locations -->
           </div>
         </div>
-
         <div class="visitanos-map" aria-hidden="true">
-          <svg viewBox="0 0 460 320" fill="none" class="pink-map-svg">
-            <rect width="460" height="320" rx="24" fill="#ffd5ec" />
-            <!-- Stylized streets -->
-            <path d="M0 90 L460 140" stroke="#fff" stroke-width="18" />
-            <path d="M0 225 L460 190" stroke="#fff" stroke-width="14" />
-            <path d="M125 0 L155 320" stroke="#fff" stroke-width="16" />
-            <path d="M310 0 L285 320" stroke="#fff" stroke-width="20" />
-            <circle cx="298" cy="122" r="28" fill="#fff1f1" stroke="#fff" stroke-width="6" />
-            <rect x="45" y="120" width="70" height="65" rx="12" fill="#f5b3d7" />
-            <rect x="175" y="25" width="90" height="55" rx="12" fill="#f5b3d7" />
-            <rect x="345" y="215" width="80" height="70" rx="12" fill="#f5b3d7" />
-            <!-- Location Pin -->
-            <g transform="translate(195, 78)">
-              <ellipse cx="35" cy="96" rx="22" ry="7" fill="#bd4286" opacity="0.25" />
-              <path d="M35 0C15.7 0 0 15.7 0 35C0 60 35 94 35 94C35 94 70 60 70 35C70 15.7 54.3 0 35 0Z" fill="#ff5fa5" />
-              <circle cx="35" cy="34" r="20" fill="#fff" />
-              <text x="35" y="40" text-anchor="middle" fill="#ff5fa5" font-weight="800" font-size="16" font-family="DM Sans, sans-serif">QY</text>
-            </g>
-          </svg>
+          <img class="visitanos-photo" src="img/yr-5206.jpg" alt="" />
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- ================= FOOTER (NO LOGIN LINKS) ================= -->
+  <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
     <div class="section-container">
-      <div class="footer-sticker">
-        <span class="footer-sticker-pill">✨ Es hora de creer en ti y brillar 💖</span>
-      </div>
-
       <div class="footer-grid">
+        <div class="footer-col footer-col--intro">
+          <p class="footer-statement">Es hora de creer en ti y brillar.</p>
+          <p class="footer-note">Elige tus favoritos, arma tu lista y envíala por WhatsApp. Sin registro.</p>
+          <a href="catalogo.html" class="pill-btn pill-btn--primary">Ver catálogo</a>
+        </div>
+
         <div class="footer-col">
-          <h4>CATÁLOGO</h4>
+          <h4>Catálogo</h4>
           <ul>
-            <li><a href="#novedades">Nueva Colección</a></li>
+            <li><a href="#novedades">Nueva colección</a></li>
             <li><a href="catalogo.html?cat=labios">Labios</a></li>
             <li><a href="catalogo.html?cat=ojos">Ojos</a></li>
             <li><a href="catalogo.html?cat=rostro">Rostro</a></li>
             <li><a href="catalogo.html?cat=skincare">Skincare</a></li>
-            <li><a href="catalogo.html?cat=packs">Packs y Combos</a></li>
+            <li><a href="catalogo.html?cat=packs">Packs y combos</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>ATENCIÓN AL CLIENTE</h4>
+          <h4>Atención al cliente</h4>
           <ul>
             <li><a href="#visitanos">Envíos y entregas</a></li>
-            <li><a href="#mas-vendido">Productos más vendidos</a></li>
-            <li>
-              <a href="#top" id="footerOpenCartLink">Revisar mi carrito</a>
-            </li>
+            <li><a href="#mas-vendido">Más vendidos</a></li>
+            <li><a href="#top" id="footerOpenCartLink">Revisar mi lista</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>CONTÁCTENOS</h4>
+          <h4>Contáctanos</h4>
           <a href="mailto:contacto@tiendajhess.com" class="footer-contact-row" id="footerEmailLink">
-            <span class="social-circle">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="M3 7l9 6 9-6" />
-              </svg>
-            </span>
             <span id="footerEmailText">contacto@tiendajhess.com</span>
           </a>
-
-          <h4 class="footer-follow-title">SÍGUENOS</h4>
+          <h4 class="footer-follow-title">Síguenos</h4>
           <div class="footer-socials" id="footerSocials">
             <!-- Rendered by JS -->
           </div>
@@ -512,8 +448,8 @@
   <!-- Toast Feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/catalog.js?v=5"></script>
-  <script src="firebase-config.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="data/catalog.js?v=6"></script>
+  <script src="firebase-config.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
