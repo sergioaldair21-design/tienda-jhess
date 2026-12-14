@@ -19,3 +19,5 @@ Abre el archivo [`data/catalog.js`](data/catalog.js):
 ## Cómo abrir la página
 
 Puedes abrir `index.html` directamente en tu navegador o publicarlo gratis en GitHub Pages, Netlify o Vercel sin necesidad de compilación.
+
+Firebase acount: sergiosoego2001@gmail.com
